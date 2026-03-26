@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyOfBeaches - World's Premier Beach Destination</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        .premium-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+        
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .brand-logo i {
+            font-size: 1.8rem;
+            color: #667eea;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .brand-tagline {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            margin-left: 2.3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .booking-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+           
+            border-radius: 90px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+        
+        .booking-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .search-btn:hover,
+        .booking-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .booking-btn:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 20px;
+            height: 2px;
+            background: white;
+            margin: 3px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-top: 80px;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-hero {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary-hero {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-outline-hero {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* Section Styles */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Destinations Section */
+        .destinations-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .destination-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .destination-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .destination-card:hover .destination-image img {
+            transform: scale(1.05);
+        }
+        
+        .destination-content {
+            padding: 1.5rem;
+        }
+        
+        .destination-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .destination-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .destination-features {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        
+        .destination-features span {
+            background: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .destination-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stars {
+            color: #ffa500;
+        }
+        
+        .rating-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Zone Exploration Section */
+        .zone-exploration {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+        
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .zone-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .zone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .zone-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .zone-icon.north { background: linear-gradient(135deg, #3498db, #2ecc71); }
+        .zone-icon.south { background: linear-gradient(135deg, #e74c3c, #f39c12); }
+        .zone-icon.west { background: linear-gradient(135deg, #9b59b6, #3498db); }
+        .zone-icon.east { background: linear-gradient(135deg, #1abc9c, #2ecc71); }
+        
+        .zone-card h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .zone-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .zone-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-primary {
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .lightbox-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(0,0,0,0.9);
+            transform: scale(1.1);
+        }
+        
+        .lightbox-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 1rem;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 4rem 2rem;
+            background: #f8f9fa;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .testimonial-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            font-size: 1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Weather Section */
+        .weather-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+        
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .weather-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            color: white;
+        }
+        
+        .weather-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .weather-header h3 {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .weather-icon {
+            font-size: 2rem;
+            color: #FFD700;
+        }
+        
+        .weather-info {
+            text-align: center;
+        }
+        
+        .temperature {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .condition {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+        }
+        
+        .weather-details {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .weather-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .booking-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .booking-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .booking-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .step h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+         .footer-title {
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-4);
+            font-size: var(--text-base);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition-fast);
+            font-size: var(--text-sm);
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary-400);
+        }
+
+        .footer-bottom {
+            padding-top: var(--space-6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            font-size: var(--text-sm);
+        }
+
+        /* Professional Booking Styles */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .booking-form-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-group label i {
+            color: #667eea;
+            width: 20px;
+        }
+        
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .guest-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        
+        .contact-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-book-professional {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-book-professional:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-quote {
+            background: transparent;
+            color: #667eea;
+            padding: 1rem 2rem;
+            border: 2px solid #667eea;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-quote:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .booking-features {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .booking-features h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .feature-item i {
+            font-size: 2rem;
+            color: #FFD700;
+            width: 50px;
+            text-align: center;
+        }
+        
+        .feature-item h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .feature-item p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* Success Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-body p {
+            color: #666;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .modal-body strong {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        
+        .modal-actions {
+            margin-top: 2rem;
+        }
+        
+        .btn-close-modal {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-close-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .guest-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-actions {
+                flex-direction: column;
+            }
+            
+            .btn-book-professional,
+            .btn-quote {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .zones-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-actions {
+                flex-direction: column;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+        }
+    </style>
+    </head>
+<body>
+    <!-- Premium Navigation -->
+    <nav class="premium-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>BeautyOfBeaches</span>
+                </div>
+                <div class="brand-tagline">Discover Paradise</div>
+            </div>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="north.html" class="nav-link">North Zone</a></li>
+                    <li><a href="south.html" class="nav-link">South Zone</a></li>
+                    <li><a href="west.html" class="nav-link">West Zone</a></li>
+                    <li><a href="east.html" class="nav-link">East Zone</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            
+        
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Discover <span style="background: linear-gradient(45deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Paradise</span> Beaches</h1>
+            <p class="hero-subtitle">Where Dreams Meet Reality - Experience World's Most Stunning Coastal Destinations</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Beach Destinations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">120+</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5.0★</span>
+                    <span class="stat-label">Excellence Rating</span>
+                </div>
+            </div>
+            
+            <div class="hero-actions">
+                <a href="#destinations" class="btn-hero btn-primary-hero">
+                    <i class="fas fa-compass"></i>
+                    Explore Destinations
+                </a>
+                <a href="#booking" class="btn-hero btn-outline-hero">
+                    <i class="fas fa-calendar-check"></i>
+                    Book Your Trip
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="destinations-section" id="destinations">
+        <div class="section-header">
+            <h2 class="section-title">Featured <span style="background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Destinations</span></h2>
+            <p class="section-subtitle">Handpicked beach destinations that promise unforgettable experiences</p>
+        </div>
+        
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://picsum.photos/seed/maldives-beach/400/300.jpg" alt="Maldives">
+                </div>
+                <div class="destination-content">
+                    <h3 class="destination-title">Maldives Paradise</h3>
+                    <p class="destination-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Indian Ocean
+                    </p>
+                    <div class="destination-features">
+                        <span><i class="fas fa-water"></i> Crystal Clear</span>
+                        <span><i class="fas fa-fish"></i> Marine Life</span>
+                        <span><i class="fas fa-spa"></i> Luxury Spa</span>
+                    </div>
+                    <div class="destination-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(245 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://picsum.photos/seed/santorini-beach/400/300.jpg" alt="Santorini">
+                </div>
+                <div class="destination-content">
+                    <h3 class="destination-title">Santorini Dreams</h3>
+                    <p class="destination-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Greece
+                    </p>
+                    <div class="destination-features">
+                        <span><i class="fas fa-sun"></i> Sunsets</span>
+                        <span><i class="fas fa-wine-glass"></i> Wine Tours</span>
+                        <span><i class="fas fa-camera"></i> Photography</span>
+                    </div>
+                    <div class="destination-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(189 reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <div class="destination-image">
+                    <img src="https://picsum.photos/seed/bora-beach/400/300.jpg" alt="Bora Bora">
+                </div>
+                <div class="destination-content">
+                    <h3 class="destination-title">Bora Bora Bliss</h3>
+                    <p class="destination-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        French Polynesia
+                    </p>
+                    <div class="destination-features">
+                        <span><i class="fas fa-home"></i> Overwater</span>
+                        <span><i class="fas fa-heart"></i> Honeymoon</span>
+                        <span><i class="fas fa-swimmer"></i> Diving</span>
+                    </div>
+                    <div class="destination-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(312 reviews)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zone Exploration Section -->
+    <section class="zone-exploration">
+        <div class="section-header">
+            <h2 class="section-title">Explore Beach <span style="background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Zones</span></h2>
+            <p class="section-subtitle">Discover beaches by geographic regions around world</p>
+        </div>
+        
+        <div class="zones-grid">
+            <div class="zone-card">
+                <div class="zone-icon north">
+                    <i class="fas fa-snowflake"></i>
+                </div>
+                <h3>North Zone</h3>
+                <p>Pristine northern beaches with unique coastal landscapes and cooler waters</p>
+                <div class="zone-stats">
+                    <span><i class="fas fa-umbrella-beach"></i> 45+ Beaches</span>
+                    <span><i class="fas fa-thermometer-half"></i> 18°C Avg</span>
+                </div>
+                <a href="north.html" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    Explore North
+                </a>
+            </div>
+
+            <div class="zone-card">
+                <div class="zone-icon south">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <h3>South Zone</h3>
+                <p>Tropical paradise with warm waters and vibrant marine life</p>
+                <div class="zone-stats">
+                    <span><i class="fas fa-umbrella-beach"></i> 52+ Beaches</span>
+                    <span><i class="fas fa-thermometer-half"></i> 28°C Avg</span>
+                </div>
+                <a href="south.html" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    Explore South
+                </a>
+            </div>
+
+            <div class="zone-card">
+                <div class="zone-icon west">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>West Zone</h3>
+                <p>Breathtaking sunset beaches and world-class surfing destinations</p>
+                <div class="zone-stats">
+                    <span><i class="fas fa-umbrella-beach"></i> 38+ Beaches</span>
+                    <span><i class="fas fa-thermometer-half"></i> 22°C Avg</span>
+                </div>
+                <a href="west.html" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    Explore West
+                </a>
+            </div>
+
+            <div class="zone-card">
+                <div class="zone-icon east">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <h3>East Zone</h3>
+                <p>Coastal paradise with crystal clear waters and family-friendly beaches</p>
+                <div class="zone-stats">
+                    <span><i class="fas fa-umbrella-beach"></i> 58+ Beaches</span>
+                    <span><i class="fas fa-thermometer-half"></i> 25°C Avg</span>
+                </div>
+                <a href="east.html" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                    Explore East
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Beach <span style="background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Gallery</span></h2>
+            <p class="section-subtitle">Stunning visuals from world's most beautiful beaches</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/tropical-beach-1/800/600.jpg', 'Tropical Paradise')">
+                <img src="https://picsum.photos/seed/tropical-beach-1/300/200.jpg" alt="Tropical Beach">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/sunset-beach-2/800/600.jpg', 'Golden Sunset')">
+                <img src="https://picsum.photos/seed/sunset-beach-2/300/200.jpg" alt="Sunset Beach">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/crystal-water-3/800/600.jpg', 'Crystal Waters')">
+                <img src="https://picsum.photos/seed/crystal-water-3/300/200.jpg" alt="Crystal Water">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/palm-beach-4/800/600.jpg', 'Palm Paradise')">
+                <img src="https://picsum.photos/seed/palm-beach-4/300/200.jpg" alt="Palm Beach">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/ocean-waves-5/800/600.jpg', 'Ocean Waves')">
+                <img src="https://picsum.photos/seed/ocean-waves-5/300/200.jpg" alt="Ocean Waves">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            
+            <div class="gallery-item" onclick="openLightbox('https://picsum.photos/seed/beach-couple-6/800/600.jpg', 'Romantic Beach')">
+                <img src="https://picsum.photos/seed/beach-couple-6/300/200.jpg" alt="Romantic Beach">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" class="lightbox-image" id="lightbox-image">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <h2 class="section-title">What Our <span style="background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Travelers Say</span></h2>
+            <p class="section-subtitle">Real experiences from real beach vacation enthusiasts</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The most incredible beach vacation we've ever had! The service was exceptional and destination was absolutely breathtaking."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://picsum.photos/seed/user1/50/50.jpg" alt="Sarah">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Maldives Trip</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Perfect organization from start to finish. Every detail was taken care of, allowing us to just relax and enjoy paradise."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://picsum.photos/seed/user2/50/50.jpg" alt="Michael">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Bora Bora Honeymoon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Amazing experience! The beach activities were fantastic and resort exceeded all our expectations. Can't wait to book again!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://picsum.photos/seed/user3/50/50.jpg" alt="Emma">
+                        </div>
+                        <div class="author-info">
+                            <h4>Emma Williams</h4>
+                            <p>Santorini Getaway</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Widget Section -->
+    <section class="weather-section">
+        <div class="section-header">
+            <h2 class="section-title">Beach <span style="background: linear-gradient(45deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Weather</span></h2>
+            <p class="section-subtitle">Real-time weather conditions at top beach destinations</p>
+        </div>
+        
+        <div class="weather-grid">
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h3>Maldives</h3>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+                <div class="weather-info">
+                    <div class="temperature">28°C</div>
+                    <div class="condition">Sunny</div>
+                    <div class="weather-details">
+                        <span><i class="fas fa-wind"></i> 12 km/h</span>
+                        <span><i class="fas fa-tint"></i> 65%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h3>Santorini</h3>
+                    <div class="weather-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                </div>
+                <div class="weather-info">
+                    <div class="temperature">25°C</div>
+                    <div class="condition">Partly Cloudy</div>
+                    <div class="weather-details">
+                        <span><i class="fas fa-wind"></i> 8 km/h</span>
+                        <span><i class="fas fa-tint"></i> 45%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weather-card">
+                <div class="weather-header">
+                    <h3>Bora Bora</h3>
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+                <div class="weather-info">
+                    <div class="temperature">30°C</div>
+                    <div class="condition">Perfect</div>
+                    <div class="weather-details">
+                        <span><i class="fas fa-wind"></i> 5 km/h</span>
+                        <span><i class="fas fa-tint"></i> 70%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="booking-content">
+            <h2 class="booking-title">Book Your <span style="background: linear-gradient(45deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dream Vacation</span></h2>
+            <p class="booking-subtitle">Let our experts craft perfect beach getaway tailored to your preferences</p>
+            
+            <div class="booking-container">
+                <div class="booking-form-card">
+                    <form id="professionalBookingForm" onsubmit="handleProfessionalBooking(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                                <select id="destination" required>
+                                    <option value="">Select your dream destination</option>
+                                    <optgroup label="North Zone">
+                                        <option value="arctic-paradise">Arctic Paradise Beach</option>
+                                        <option value="baltic-coast">Baltic Coast</option>
+                                        <option value="scottish-highlands">Scottish Highlands</option>
+                                    </optgroup>
+                                    <optgroup label="South Zone">
+                                        <option value="caribbean-paradise">Caribbean Paradise</option>
+                                        <option value="brazilian-coast">Brazilian Coast</option>
+                                        <option value="maldives-paradise">Maldives Paradise</option>
+                                    </optgroup>
+                                    <optgroup label="East Zone">
+                                        <option value="thailand-paradise">Thailand Paradise</option>
+                                        <option value="bali-beaches">Bali Beaches</option>
+                                        <option value="maldives-east">Maldives East</option>
+                                    </optgroup>
+                                    <optgroup label="West Zone">
+                                        <option value="california-coast">California Coast</option>
+                                        <option value="australian-gold">Australian Gold Coast</option>
+                                        <option value="hawaiian-paradise">Hawaiian Paradise</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-alt"></i> Check-in Date</label>
+                                <input type="date" id="checkin" required min="">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar-check"></i> Check-out Date</label>
+                                <input type="date" id="checkout" required min="">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-users"></i> Guests</label>
+                                <div class="guest-selector">
+                                    <select id="adults" required>
+                                        <option value="1">1 Adult</option>
+                                        <option value="2">2 Adults</option>
+                                        <option value="3">3 Adults</option>
+                                        <option value="4">4 Adults</option>
+                                        <option value="5+">5+ Adults</option>
+                                    </select>
+                                    <select id="children">
+                                        <option value="0">0 Children</option>
+                                        <option value="1">1 Child</option>
+                                        <option value="2">2 Children</option>
+                                        <option value="3">3 Children</option>
+                                        <option value="4+">4+ Children</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-bed"></i> Accommodation Type</label>
+                                <select id="accommodation">
+                                    <option value="standard">Standard Room</option>
+                                    <option value="deluxe">Deluxe Suite</option>
+                                    <option value="beach-villa">Beach Villa</option>
+                                    <option value="overwater-bungalow">Overwater Bungalow</option>
+                                    <option value="presidential-suite">Presidential Suite</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-dollar-sign"></i> Budget Range</label>
+                                <select id="budget">
+                                    <option value="economy">Economy ($500-$1000)</option>
+                                    <option value="mid-range">Mid-Range ($1000-$2500)</option>
+                                    <option value="luxury">Luxury ($2500-$5000)</option>
+                                    <option value="ultra-luxury">Ultra-Luxury ($5000+)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-comment"></i> Special Requests</label>
+                            <textarea id="requests" rows="3" placeholder="Tell us about your dream vacation..."></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-user"></i> Contact Information</label>
+                            <div class="contact-row">
+                                <input type="text" id="fullname" placeholder="Full Name" required>
+                                <input type="email" id="email" placeholder="Email Address" required>
+                                <input type="tel" id="phone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-actions">
+                            <button type="submit" class="btn-book-professional">
+                                <i class="fas fa-check-circle"></i>
+                                Complete Booking
+                            </button>
+                            <button type="button" class="btn-quote" onclick="requestQuote()">
+                                <i class="fas fa-file-invoice"></i>
+                                Get Quote
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="booking-features">
+                    <h3>Why Book With Us?</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Best Price Guarantee</h4>
+                                <p>Find a lower price? We'll match it!</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock customer service</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>Expert Guidance</h4>
+                                <p>Professional travel consultants</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <h4>Personalized Service</h4>
+                                <p>Tailored to your preferences</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="booking-modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>Booking Confirmed!</h3>
+            </div>
+            <div class="modal-body">
+                <p>Thank you for choosing BeautyOfBeaches!</p>
+                <p>Your booking reference is: <strong id="bookingRef"></strong></p>
+                <p>Our team will contact you within 24 hours.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-close-modal" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About BeautyOfBeaches</h3>
+                <p>Your premier destination for discovering world's most beautiful beaches and planning your perfect vacation.</p>
+            </div>
+             <div>
+                    <h4 class="footer-title">Explore</h4>
+                    <nav class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="gallery.html" class="footer-link">Gallery</a>
+                        <a href="north.html" class="footer-link">North Zone</a>
+                        <a href="south.html" class="footer-link">South Zone</a>
+                        <a href="west.html" class="footer-link">West Zone</a>
+                        <a href="east.html" class="footer-link">East Zone</a>                     
+                    </nav>
+                </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1-800-BEACH</li>
+                    <li><i class="fas fa-envelope"></i> info@beautyofbeaches.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Miami, FL</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BeautyOfBeaches. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Professional Booking Functions
+        function handleProfessionalBooking(event) {
+            event.preventDefault();
+            
+            const formData = {
+                destination: document.getElementById('destination').value,
+                checkin: document.getElementById('checkin').value,
+                checkout: document.getElementById('checkout').value,
+                adults: document.getElementById('adults').value,
+                children: document.getElementById('children').value,
+                accommodation: document.getElementById('accommodation').value,
+                budget: document.getElementById('budget').value,
+                requests: document.getElementById('requests').value,
+                fullname: document.getElementById('fullname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+            
+            // Generate booking reference
+            const bookingRef = 'BOB' + Date.now().toString().slice(-8);
+            
+            // Show success modal
+            document.getElementById('bookingRef').textContent = bookingRef;
+            document.getElementById('successModal').style.display = 'flex';
+            
+            // Reset form
+            document.getElementById('professionalBookingForm').reset();
+            
+            // Log booking data (in real app, this would be sent to server)
+            console.log('Booking Data:', formData);
+            console.log('Booking Reference:', bookingRef);
+        }
+        
+        function requestQuote() {
+            const destination = document.getElementById('destination').value;
+            if (!destination) {
+                alert('Please select a destination first!');
+                return;
+            }
+            alert(`Quote request sent for ${destination}! We'll email you within 2 hours.`);
+        }
+        
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        // Set minimum dates for booking
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').setAttribute('min', today);
+            document.getElementById('checkout').setAttribute('min', today);
+            
+            // Update checkout minimum when checkin changes
+            document.getElementById('checkin').addEventListener('change', function() {
+                const checkinDate = new Date(this.value);
+                checkinDate.setDate(checkinDate.getDate() + 1);
+                const minCheckout = checkinDate.toISOString().split('T')[0];
+                document.getElementById('checkout').setAttribute('min', minCheckout);
+            });
+        });
+
+        // Gallery Lightbox Functions
+        function openLightbox(imageSrc, title) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            if (lightbox && lightboxImage && lightboxCaption) {
+                lightboxImage.src = imageSrc;
+                lightboxCaption.textContent = title;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close lightbox on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on background click
+        document.addEventListener('click', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox && e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            const navMenu = document.querySelector('.nav-links');
+            
+            if (mobileToggle && navMenu) {
+                mobileToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Navigation scroll effect
+            const navbar = document.querySelector('.premium-nav');
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 50) {
+                        navbar.style.background = 'rgba(26, 26, 46, 0.98)';
+                        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.2)';
+                    } else {
+                        navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+                        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.15)';
+                    }
+                });
+            }
+            
+            // Button hover effects
+            const buttons = document.querySelectorAll('.btn-primary, .btn-secondary, .btn-outline');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Card hover effects
+            const cards = document.querySelectorAll('.destination-card, .zone-card, .testimonial-card, .weather-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

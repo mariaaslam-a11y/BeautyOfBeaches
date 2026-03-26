@@ -1,0 +1,2957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - BeautyOfBeaches</title>
+    <meta name="description" content="Explore stunning beach destinations from around the world">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           🎨 CSS VARIABLES - CENTRALIZED SYSTEM
+           ======================================== */
+        :root {
+            /* Colors */
+            --primary: #667eea;
+            --primary-dark: #4f64d8;
+            --secondary: #764ba2;
+            --accent: #14b8a6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            
+            /* Neutrals */
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            
+            /* Backgrounds */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-elevated: #ffffff;
+            
+            /* Text */
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-tertiary: #6b7280;
+            --text-inverse: #ffffff;
+            
+            /* Borders */
+            --border-color: #e5e7eb;
+            --border-focus: #667eea;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-hero: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            
+            /* Spacing (8px baseline) */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+            
+            /* Typography */
+            --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            --text-6xl: 3.75rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-3xl: 2rem;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 300ms ease;
+            --transition-slow: 500ms ease;
+            
+            /* Z-Index */
+            --z-dropdown: 100;
+            --z-sticky: 200;
+            --z-fixed: 300;
+            --z-modal: 1000;
+            --z-toast: 1100;
+            
+            /* Container */
+            --container-max: 1400px;
+            --header-height: 72px;
+        }
+
+        /* ========================================
+           🔄 DARK MODE SUPPORT
+           ======================================== */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-elevated: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #334155;
+            --gray-50: #1e293b;
+            --gray-100: #334155;
+            --gray-200: #475569;
+        }
+
+        /* ========================================
+           🎯 CSS RESET & BASE STYLES
+           ======================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        input, select, textarea {
+            font: inherit;
+            color: inherit;
+        }
+
+        /* ========================================
+           🎭 ACCESSIBILITY UTILITIES
+           ======================================== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ========================================
+           🎨 NAVIGATION - EXACTLY AS PROVIDED (UNCHANGED)
+           ======================================== */
+        .premium-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+        
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .brand-logo i {
+            font-size: 1.8rem;
+            color: #667eea;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .brand-tagline {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            margin-left: 2.3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 0.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .booking-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            padding: 0.75rem 1.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-base);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .booking-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* ========================================
+           ⏳ PRELOADER
+           ======================================== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--space-6);
+            transition: opacity var(--transition-slow), visibility var(--transition-slow);
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            color: var(--text-secondary);
+            font-weight: 500;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ========================================
+           🔝 BACK TO TOP BUTTON
+           ======================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: var(--space-6);
+            right: var(--space-6);
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-lg);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-base);
+            z-index: 900;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ========================================
+           📊 PROGRESS BAR
+           ======================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            width: 0%;
+            z-index: 9999;
+            transition: width var(--transition-fast);
+        }
+
+        /* ========================================
+           🏖️ HERO SECTION
+           ======================================== */
+        .gallery-hero {
+            position: relative;
+            padding: clamp(6rem, 12vw, 10rem) 2rem 4rem;
+            background: var(--gradient-hero);
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            margin-bottom: var(--space-6);
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: var(--space-4);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.375rem);
+            color: rgba(255,255,255,0.95);
+            max-width: 650px;
+            margin: 0 auto var(--space-8);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--text-base);
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            max-width: 600px;
+            margin: var(--space-12) auto 0;
+            padding: var(--space-6);
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-2xl);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-1);
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* ========================================
+           🔍 SEARCH & FILTER SECTION
+           ======================================== */
+        .search-filter-section {
+            position: sticky;
+            top: var(--header-height);
+            z-index: 100;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-4) 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-filter-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+            max-width: 480px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-3) var(--space-4) var(--space-3) var(--space-10);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition-base);
+        }
+
+        .search-input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: var(--space-4);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-1);
+            border-radius: var(--radius-full);
+            transition: var(--transition-fast);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .search-clear.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-clear:hover {
+            color: var(--error);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: var(--space-2) var(--space-4);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: var(--transition-base);
+        }
+
+        .filter-select:focus {
+            border-color: var(--border-focus);
+            outline: none;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: var(--space-2) var(--space-4);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            border-color: var(--primary);
+            background: var(--gray-50);
+            color: var(--primary-dark);
+        }
+
+        .filter-chip.active {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: white;
+        }
+
+        .filter-chip .count {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .filter-chip.active .count {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: var(--space-1);
+            background: var(--gray-100);
+            padding: var(--space-1);
+            border-radius: var(--radius-md);
+        }
+
+        .view-btn {
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+        }
+
+        .view-btn.active {
+            background: var(--bg-elevated);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .results-info {
+            margin-left: auto;
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        /* ========================================
+           🖼️ GALLERY GRID SYSTEM
+           ======================================== */
+        .gallery-section {
+            padding: var(--space-16) 2rem;
+            max-width: var(--container-max);
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: var(--space-6);
+        }
+
+        .gallery-grid.masonry {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+
+        .gallery-grid.list {
+            grid-template-columns: 1fr;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            background: var(--bg-elevated);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-slow);
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .gallery-item.list {
+            flex-direction: row;
+            aspect-ratio: auto;
+            height: auto;
+        }
+
+        .gallery-item.list .gallery-image {
+            width: 40%;
+            aspect-ratio: 4/3;
+        }
+
+        .gallery-item.list .gallery-content {
+            width: 60%;
+            padding: var(--space-6);
+        }
+
+        .gallery-image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+            will-change: transform;
+        }
+
+        .gallery-item:hover .gallery-image img {
+            transform: scale(1.08);
+        }
+
+        .gallery-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+            opacity: 0;
+            transition: var(--transition-base);
+        }
+
+        .gallery-item:hover .gallery-image::before {
+            opacity: 1;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(110deg, var(--gray-200) 8%, var(--gray-100) 18%, var(--gray-200) 33%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .gallery-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-5);
+            z-index: 2;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition-base);
+        }
+
+        .gallery-item:hover .gallery-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item.list .gallery-content {
+            position: static;
+            transform: none;
+            opacity: 1;
+            padding: 0;
+        }
+
+        .gallery-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-1);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item.list .gallery-title {
+            color: var(--text-primary);
+            text-shadow: none;
+        }
+
+        .gallery-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            color: rgba(255,255,255,0.9);
+            font-size: var(--text-sm);
+        }
+
+        .gallery-item.list .gallery-meta {
+            color: var(--text-tertiary);
+        }
+
+        .gallery-location {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .gallery-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            color: #fbbf24;
+        }
+
+        .gallery-actions {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            display: flex;
+            gap: var(--space-2);
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition-base);
+            z-index: 3;
+        }
+
+        .gallery-item:hover .gallery-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item.list .gallery-actions {
+            position: static;
+            opacity: 1;
+            transform: none;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: rgba(255,255,255,0.95);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-md);
+            font-size: var(--text-base);
+        }
+
+        .action-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .action-btn.favorite.active {
+            color: #ef4444;
+        }
+
+        .action-btn.favorite.active:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .gallery-badges {
+            position: absolute;
+            top: var(--space-4);
+            left: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            z-index: 3;
+        }
+
+        .badge {
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-new {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge-popular {
+            background: var(--warning);
+            color: var(--gray-900);
+        }
+
+        .badge-luxury {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* ========================================
+           💡 LIGHTBOX MODAL
+           ======================================== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.97);
+            z-index: var(--z-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-base), visibility var(--transition-base);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 95vw;
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            animation: lightboxZoom 0.4s ease;
+        }
+
+        @keyframes lightboxZoom {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lightbox-image-wrapper {
+            position: relative;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .lightbox-image {
+            display: block;
+            max-width: 90vw;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-full);
+            background: rgba(255,255,255,0.95);
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            z-index: 10;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lightbox-nav:hover {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev { left: var(--space-4); }
+        .lightbox-next { right: var(--space-4); }
+
+        .lightbox-close {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-full);
+            background: rgba(0,0,0,0.7);
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition-base);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-close:hover {
+            background: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-6);
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            text-align: center;
+        }
+
+        .lightbox-title {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-1);
+        }
+
+        .lightbox-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            color: rgba(255,255,255,0.85);
+            font-size: var(--text-sm);
+        }
+
+        .lightbox-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-4);
+            margin-top: var(--space-3);
+            font-size: var(--text-sm);
+        }
+
+        .lightbox-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+        }
+
+        .lightbox-toolbar {
+            position: absolute;
+            bottom: var(--space-4);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: var(--space-2);
+            background: rgba(0,0,0,0.7);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(10px);
+        }
+
+        .toolbar-btn {
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-size: var(--text-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+            transition: var(--transition-fast);
+        }
+
+        .toolbar-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            top: var(--space-4);
+            left: var(--space-4);
+            color: rgba(255,255,255,0.85);
+            font-size: var(--text-sm);
+            background: rgba(0,0,0,0.5);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+        }
+
+        .lightbox-thumbnails {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-4);
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            gap: var(--space-2);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .lightbox-thumbnails::-webkit-scrollbar {
+            display: none;
+        }
+
+        .lightbox-thumb {
+            width: 60px;
+            height: 45px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition-fast);
+            border: 2px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .lightbox-thumb.active,
+        .lightbox-thumb:hover {
+            opacity: 1;
+            border-color: white;
+        }
+
+        /* ========================================
+           📅 BOOKING SECTION
+           ======================================== */
+        .booking-section {
+            background: var(--gradient-primary);
+            padding: var(--space-20) 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .booking-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .booking-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--space-3);
+        }
+
+        .booking-subtitle {
+            font-size: var(--text-lg);
+            color: rgba(255,255,255,0.95);
+            margin-bottom: var(--space-8);
+        }
+
+        .booking-form {
+            background: var(--gradient-glass);
+            padding: var(--space-8);
+            border-radius: var(--radius-3xl);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: var(--shadow-2xl);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-2);
+            font-weight: 500;
+            color: white;
+            font-size: var(--text-sm);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: var(--radius-lg);
+            background: rgba(255,255,255,0.95);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            transition: var(--transition-base);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .form-error {
+            color: #fecaca;
+            font-size: var(--text-xs);
+            margin-top: var(--space-1);
+            display: none;
+        }
+
+        .form-group.error .form-input {
+            border-color: var(--error);
+        }
+
+        .form-group.error .form-error {
+            display: block;
+        }
+
+        .btn-booking {
+            width: 100%;
+            background: white;
+            color: var(--primary-dark);
+            padding: var(--space-4);
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--text-lg);
+            transition: var(--transition-base);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-booking:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-booking:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .booking-note {
+            font-size: var(--text-sm);
+            color: rgba(255,255,255,0.85);
+            margin-top: var(--space-4);
+        }
+
+        /* ========================================
+           💬 TESTIMONIALS SECTION
+           ======================================== */
+        .testimonials-section {
+            padding: var(--space-16) 2rem;
+            background: var(--bg-primary);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--space-12);
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: var(--gray-100);
+            color: var(--primary);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: var(--space-4);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-3);
+        }
+
+        .section-subtitle {
+            font-size: var(--text-lg);
+            color: var(--text-secondary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-6);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-elevated);
+            padding: var(--space-6);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-base);
+            border: 1px solid var(--border-color);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-rating {
+            display: flex;
+            gap: var(--space-1);
+            color: #fbbf24;
+            margin-bottom: var(--space-4);
+        }
+
+        .testimonial-text {
+            font-size: var(--text-base);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: var(--text-lg);
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .author-location {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-top: var(--space-8);
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+            background: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* ========================================
+           📰 NEWSLETTER SECTION
+           ======================================== */
+        .newsletter-section {
+            padding: var(--space-12) 2rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .newsletter-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 200px;
+            padding: var(--space-3) var(--space-4);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            font-size: var(--text-base);
+            transition: var(--transition-base);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--border-focus);
+            outline: none;
+        }
+
+        .newsletter-btn {
+            padding: var(--space-3) var(--space-6);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            transition: var(--transition-base);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .newsletter-privacy {
+            font-size: var(--text-xs);
+            color: var(--text-tertiary);
+            margin-top: var(--space-4);
+        }
+
+   
+        /* ========================================
+           🔔 TOAST NOTIFICATIONS
+           ======================================== */
+        .toast-container {
+            position: fixed;
+            top: var(--space-6);
+            right: var(--space-6);
+            z-index: var(--z-toast);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            max-width: 400px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            background: var(--bg-elevated);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--primary);
+            animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s forwards;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--error); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        .toast-icon {
+            font-size: var(--text-xl);
+        }
+
+        .toast.success .toast-icon { color: var(--success); }
+        .toast.error .toast-icon { color: var(--error); }
+        .toast.warning .toast-icon { color: var(--warning); }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        .toast-message {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .toast-close {
+            background: none;
+            color: var(--text-tertiary);
+            padding: var(--space-1);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            color: var(--text-primary);
+            background: var(--gray-100);
+        }
+
+        /* ========================================
+           🎭 MODAL SYSTEM
+           ======================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: var(--z-modal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-base);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-elevated);
+            border-radius: var(--radius-2xl);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-2xl);
+            transform: scale(0.95);
+            transition: transform var(--transition-base);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            color: var(--text-tertiary);
+            font-size: var(--text-xl);
+            padding: var(--space-2);
+            border-radius: var(--radius-full);
+            transition: var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--error);
+            background: var(--gray-100);
+        }
+
+        .modal-body {
+            padding: var(--space-6);
+        }
+
+        .modal-footer {
+            padding: var(--space-4) var(--space-6);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--space-3);
+        }
+
+        /* ========================================
+           🍪 COOKIE CONSENT
+           ======================================== */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-color);
+            padding: var(--space-4) var(--space-6);
+            z-index: 1000;
+            box-shadow: 0 -4px 20px var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+            transform: translateY(100%);
+            transition: transform var(--transition-slow);
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+
+        .cookie-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .cookie-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+
+        .cookie-text {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        .cookie-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .cookie-btn {
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: var(--text-sm);
+            transition: var(--transition-fast);
+        }
+
+        .cookie-btn.primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .cookie-btn.secondary {
+            background: var(--gray-100);
+            color: var(--text-primary);
+        }
+
+        .cookie-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ========================================
+           📱 RESPONSIVE BREAKPOINTS
+           ======================================== */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-3);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 64px;
+            }
+            .premium-nav {
+                padding: 0.75rem 1rem;
+            }
+            .nav-links {
+                gap: 0.25rem;
+            }
+            .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: var(--text-sm);
+            }
+            .booking-btn {
+                padding: 0.5rem 1.25rem;
+                font-size: var(--text-sm);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            .gallery-item.list {
+                flex-direction: column;
+                aspect-ratio: 4/3;
+            }
+            .gallery-item.list .gallery-image,
+            .gallery-item.list .gallery-content {
+                width: 100%;
+            }
+            .gallery-item.list .gallery-content {
+                position: absolute;
+                bottom: 0;
+                padding: var(--space-4);
+            }
+            .search-filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-wrapper {
+                max-width: 100%;
+            }
+            .filter-group {
+                justify-content: center;
+            }
+            .results-info {
+                margin-left: 0;
+                text-align: center;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-legal {
+                justify-content: center;
+            }
+            .cookie-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cookie-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+            }
+            .lightbox-nav {
+                width: 48px;
+                height: 48px;
+                font-size: 1.25rem;
+            }
+            .lightbox-toolbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .toast-container {
+                left: var(--space-4);
+                right: var(--space-4);
+                max-width: none;
+            }
+        }
+
+        /* ========================================
+           🎨 UTILITY CLASSES
+           ======================================== */
+        .text-center { text-align: center; }
+        .text-gradient { 
+            background: var(--gradient-primary); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            color: transparent; 
+        }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: var(--space-2); }
+        .hidden { display: none !important; }
+        .opacity-0 { opacity: 0; }
+        .transition { transition: var(--transition-base); }
+        .hover\:scale:hover { transform: scale(1.02); }
+        .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .fade-in { animation: fadeIn 0.5s ease forwards; opacity: 0; }
+        .fade-in:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in:nth-child(3) { animation-delay: 0.3s; }
+        .fade-in:nth-child(4) { animation-delay: 0.4s; }
+        .fade-in:nth-child(5) { animation-delay: 0.5s; }
+        .fade-in:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Lazy load image transition */
+        .lazy-load {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .lazy-load.loaded {
+            opacity: 1;
+        }
+    </style>
+    </head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Preloader -->
+    <div id="preloader" role="status" aria-live="polite">
+        <div class="loader" aria-hidden="true"></div>
+        <p class="loader-text">Loading paradise...</p>
+    </div>
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle">
+        <div class="cookie-content">
+            <p class="cookie-title" id="cookieTitle">🍪 We use cookies</p>
+            <p class="cookie-text">We use cookies to enhance your experience. By continuing, you agree to our <a href="#" style="color:var(--primary)">Privacy Policy</a>.</p>
+        </div>
+        <div class="cookie-actions">
+            <button class="cookie-btn secondary" id="cookiePreferences">Preferences</button>
+            <button class="cookie-btn primary" id="cookieAccept">Accept All</button>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    
+    <!-- ✅ NAVIGATION - UNCHANGED (As Requested) -->
+    <nav class="premium-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>BeautyOfBeaches</span>
+                </div>
+                <div class="brand-tagline">Discover Paradise</div>
+            </div>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="north.html" class="nav-link">North Zone</a></li>
+                    <li><a href="south.html" class="nav-link">South Zone</a></li>
+                    <li><a href="west.html" class="nav-link">West Zone</a></li>
+                    <li><a href="east.html" class="nav-link">East Zone</a></li>
+                    <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+         
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+        <div class="hero-bg-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fas fa-camera"></i>
+                Professional Photography Collection
+            </span>
+            <h1 class="hero-title">Beach Gallery</h1>
+            <p class="hero-subtitle">Immerse yourself in breathtaking coastal destinations from around the globe. Each image captures the essence of paradise.</p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="scrollToGallery()">
+                    <i class="fas fa-images"></i> Explore Gallery
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('bookingModal')">
+                    <i class="fas fa-plane"></i> Plan Your Trip
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="destinationCount">0</span>
+                    <span class="stat-label">Destinations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="photoCount">0</span>
+                    <span class="stat-label">Photos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="countryCount">0</span>
+                    <span class="stat-label">Countries</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Search & Filter -->
+    <div class="search-filter-section">
+        <div class="search-filter-container">
+            <div class="search-wrapper">
+                <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                <input type="search" class="search-input" id="searchInput" placeholder="Search beaches, locations..." aria-label="Search gallery">
+                <button class="search-clear" id="searchClear" aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Sort:</span>
+                <select class="filter-select" id="sortSelect" aria-label="Sort gallery">
+                    <option value="featured">Featured</option>
+                    <option value="newest">Newest First</option>
+                    <option value="popular">Most Popular</option>
+                    <option value="az">A-Z</option>
+                </select>
+            </div>
+            <div class="filter-chips" role="tablist" aria-label="Filter categories">
+                <button class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All <span class="count" id="countAll">0</span></button>
+                <button class="filter-chip" data-filter="tropical" role="tab">Tropical <span class="count" id="countTropical">0</span></button>
+                <button class="filter-chip" data-filter="sunset" role="tab">Sunset <span class="count" id="countSunset">0</span></button>
+                <button class="filter-chip" data-filter="adventure" role="tab">Adventure <span class="count" id="countAdventure">0</span></button>
+                <button class="filter-chip" data-filter="luxury" role="tab">Luxury <span class="count" id="countLuxury">0</span></button>
+            </div>
+            <div class="view-toggle" role="radiogroup" aria-label="View mode">
+                <button class="view-btn active" data-view="grid" role="radio" aria-checked="true" aria-label="Grid view">
+                    <i class="fas fa-th-large"></i>
+                </button>
+                <button class="view-btn" data-view="masonry" role="radio" aria-label="Masonry view">
+                    <i class="fas fa-border-all"></i>
+                </button>
+                <button class="view-btn" data-view="list" role="radio" aria-label="List view">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+            <span class="results-info" id="resultsInfo">Loading...</span>
+        </div>
+    </div>
+    
+    <!-- Gallery Grid -->
+    <section class="gallery-section" id="gallerySection">
+        <div class="gallery-grid" id="galleryGrid" role="list"></div>
+        
+        <!-- Loading State -->
+        <div id="galleryLoading" class="text-center" style="padding:var(--space-12)">
+            <div class="loader" style="margin:0 auto var(--space-4)"></div>
+            <p style="color:var(--text-secondary)">Loading stunning beaches...</p>
+        </div>
+        
+        <!-- Empty State -->
+        <div id="galleryEmpty" class="text-center" style="padding:var(--space-12);display:none">
+            <i class="fas fa-search" style="font-size:3rem;color:var(--text-tertiary);margin-bottom:var(--space-4)"></i>
+            <h3 style="font-weight:600;margin-bottom:var(--space-2)">No results found</h3>
+            <p style="color:var(--text-secondary);margin-bottom:var(--space-4)">Try adjusting your search or filters.</p>
+            <button class="btn btn-secondary" onclick="resetFilters()">
+                <i class="fas fa-undo"></i> Reset Filters
+            </button>
+        </div>
+        
+        Load More
+        <div class="text-center" style="margin-top:var(--space-12)" id="loadMoreContainer">
+            <button class="btn btn-secondary" id="loadMoreBtn" style="padding:var(--space-3) var(--space-8)">
+                <i class="fas fa-plus"></i> Load More
+            </button>
+        </div>
+    </section>
+    
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close viewer">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Previous image">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Next image">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="lightbox-image-wrapper">
+                <img src="./1.jfif" alt="" class="lightbox-image" id="lightboxImage">
+            </div>
+            <div class="lightbox-caption">
+                <h3 class="lightbox-title" id="lightboxTitle">Image Title</h3>
+                <p class="lightbox-location" id="lightboxLocation">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Location</span>
+                </p>
+            </div>
+            <div class="lightbox-toolbar">
+                <button class="toolbar-btn" onclick="toggleFavoriteCurrent()" id="lightboxFavoriteBtn">
+                    <i class="far fa-heart"></i> Favorite
+                </button>
+                <button class="toolbar-btn" onclick="shareImage()">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+            <span class="lightbox-counter" id="lightboxCounter">1 / 6</span>
+            <div class="lightbox-thumbnails" id="lightboxThumbnails"></div>
+        </div>
+    </div>
+    
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Book Your Beach Vacation</h3>
+                <button class="modal-close" onclick="closeModal('bookingModal')" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label class="form-label" for="bookingDestination">Destination *</label>
+                            <select class="form-select" id="bookingDestination" required>
+                                <option value="">Select a beach...</option>
+                                <option value="maldives">🏝️ Maldives</option>
+                                <option value="bali">🌅 Bali, Indonesia</option>
+                                <option value="seychelles">💎 Seychelles</option>
+                                <option value="fiji">🌴 Fiji</option>
+                                <option value="amalfi">🌊 Amalfi Coast</option>
+                                <option value="santorini">❤️ Santorini</option>
+                            </select>
+                            <span class="form-error">Please select a destination</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingCheckin">Check-in *</label>
+                            <input type="date" class="form-input" id="bookingCheckin" required>
+                            <span class="form-error">Select check-in date</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingCheckout">Check-out *</label>
+                            <input type="date" class="form-input" id="bookingCheckout" required>
+                            <span class="form-error">Select check-out date</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingGuests">Guests *</label>
+                            <select class="form-select" id="bookingGuests" required>
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4+">4+ Guests</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="bookingBudget">Budget</label>
+                            <select class="form-select" id="bookingBudget">
+                                <option value="budget">💰 Budget</option>
+                                <option value="mid" selected>💵 Mid-Range</option>
+                                <option value="luxury">💎 Luxury</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                <button class="btn btn-primary" id="bookingSubmitBtn" onclick="submitBooking()">
+                    <i class="fas fa-paper-plane"></i> Request Booking
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h3 class="newsletter-title">Get Beach Inspiration</h3>
+            <p class="newsletter-subtitle">Subscribe for exclusive deals and travel tips.</p>
+            <form class="newsletter-form" id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+                <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">
+                    <i class="fas fa-paper-plane"></i> Subscribe
+                </button>
+            </form>
+            <p class="newsletter-privacy">
+                <i class="fas fa-lock"></i> We respect your privacy. Unsubscribe anytime.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <span class="section-tag"><i class="fas fa-quote-left"></i> Traveler Reviews</span>
+            <h2 class="section-title">What Our Travelers Say</h2>
+            <p class="section-subtitle">Real experiences from paradise seekers</p>
+        </div>
+        <div class="testimonials-grid">
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The Maldives trip was absolutely magical! Every detail was perfect. BeautyOfBeaches made our honeymoon unforgettable."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SJ</div>
+                    <div class="author-info">
+                        <p class="author-name">Sarah & James</p>
+                        <p class="author-location">📍 London, UK</p>
+                    </div>
+                </div>
+            </article>
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"As a photographer, Bali exceeded all expectations. The golden hour shots at Uluwatu were breathtaking!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MK</div>
+                    <div class="author-info">
+                        <p class="author-name">Maya K.</p>
+                        <p class="author-location">📍 Toronto, Canada</p>
+                    </div>
+                </div>
+            </article>
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"Family vacation to Phuket was seamless. Kids loved the beach activities. Will definitely book again!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RT</div>
+                    <div class="author-info">
+                        <p class="author-name">The Rodriguez Family</p>
+                        <p class="author-location">📍 Miami, USA</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    
+  <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About BeautyOfBeaches</h3>
+                <p>Your premier destination for discovering world's most beautiful beaches and planning your perfect vacation.</p>
+            </div>
+             <div>
+                    <h4 class="footer-title">Explore</h4>
+                    <nav class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="gallery.html" class="footer-link">Gallery</a>
+                        <a href="north.html" class="footer-link">North Zone</a>
+                        <a href="south.html" class="footer-link">South Zone</a>
+                        <a href="west.html" class="footer-link">West Zone</a>
+                        <a href="east.html" class="footer-link">East Zone</a>                     
+                    </nav>
+                </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +1-800-BEACH</li>
+                    <li><i class="fas fa-envelope"></i> info@beautyofbeaches.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Miami, FL</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BeautyOfBeaches. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+<style>     /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+         .footer-title {
+            font-weight: 600;
+            color: white;
+            margin-bottom: var(--space-4);
+            font-size: var(--text-base);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition-fast);
+            font-size: var(--text-sm);
+        }
+
+        .footer-link:hover {
+            color: var(--color-primary-400);
+        }
+
+        .footer-bottom {
+            padding-top: var(--space-6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            font-size: var(--text-sm);
+        }</style>
+    
+    <!-- JavaScript -->
+    <script>
+        // ===== UTILITY FUNCTIONS =====
+        const Utils = {
+            debounce: (func, wait) => {
+                let timeout;
+                return function(...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            },
+            throttle: (func, limit) => {
+                let inThrottle;
+                return function(...args) {
+                    if (!inThrottle) {
+                        func.apply(this, args);
+                        inThrottle = true;
+                        setTimeout(() => inThrottle = false, limit);
+                    }
+                };
+            },
+            formatNumber: (num) => num >= 1000 ? (num/1000).toFixed(1)+'k' : num.toString(),
+            sanitizeInput: (str) => {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+        };
+
+        // ===== GALLERY DATA =====
+        const GalleryData = [
+            { id: 1, title: 'Tropical Paradise', location: 'Maldives', category: 'tropical', rating: 4.9, likes: 2847, image: 'https://picsum.photos/seed/maldives1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/maldives1/1600/1200.jpg', featured: true, date: '2024-01-15' },
+            { id: 2, title: 'Golden Sunset', location: 'Bali, Indonesia', category: 'sunset', rating: 4.8, likes: 3156, image: 'https://picsum.photos/seed/bali1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/bali1/1600/1200.jpg', featured: true, date: '2024-01-10' },
+            { id: 3, title: 'Crystal Waters', location: 'Seychelles', category: 'adventure', rating: 4.9, likes: 2234, image: 'https://picsum.photos/seed/seychelles1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/seychelles1/1600/1200.jpg', featured: false, date: '2024-01-08' },
+            { id: 4, title: 'Palm Paradise', location: 'Fiji', category: 'tropical', rating: 4.7, likes: 1987, image: 'https://picsum.photos/seed/fiji1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/fiji1/1600/1200.jpg', featured: false, date: '2024-01-05' },
+            { id: 5, title: 'Ocean Waves', location: 'Amalfi Coast, Italy', category: 'luxury', rating: 4.8, likes: 2678, image: 'https://picsum.photos/seed/amalfi1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/amalfi1/1600/1200.jpg', featured: true, date: '2024-01-03' },
+            { id: 6, title: 'Romantic Beach', location: 'Santorini, Greece', category: 'sunset', rating: 4.9, likes: 3421, image: 'https://picsum.photos/seed/santorini1/800/600.jpg', imageLarge: 'https://picsum.photos/seed/santorini1/1600/1200.jpg', featured: true, date: '2024-01-01' }
+        ];
+
+        // ===== STATE =====
+        const AppState = {
+            currentView: 'grid',
+            currentFilter: 'all',
+            currentSort: 'featured',
+            searchQuery: '',
+            currentPage: 1,
+            itemsPerPage: 6,
+            favorites: JSON.parse(localStorage.getItem('beachFavorites') || '[]'),
+            lightboxIndex: 0,
+            isLightboxOpen: false
+        };
+
+        // ===== DOM CACHE =====
+        const DOM = {};
+        const cacheDOM = () => {
+            DOM.preloader = document.getElementById('preloader');
+            DOM.progressBar = document.getElementById('progressBar');
+            DOM.backToTop = document.getElementById('backToTop');
+            DOM.cookieBanner = document.getElementById('cookieBanner');
+            DOM.toastContainer = document.getElementById('toastContainer');
+            DOM.galleryGrid = document.getElementById('galleryGrid');
+            DOM.galleryLoading = document.getElementById('galleryLoading');
+            DOM.galleryEmpty = document.getElementById('galleryEmpty');
+            DOM.loadMoreBtn = document.getElementById('loadMoreBtn');
+            DOM.loadMoreContainer = document.getElementById('loadMoreContainer');
+            DOM.searchInput = document.getElementById('searchInput');
+            DOM.searchClear = document.getElementById('searchClear');
+            DOM.sortSelect = document.getElementById('sortSelect');
+            DOM.filterChips = document.querySelectorAll('.filter-chip');
+            DOM.viewBtns = document.querySelectorAll('.view-btn');
+            DOM.resultsInfo = document.getElementById('resultsInfo');
+            DOM.lightbox = document.getElementById('lightbox');
+            DOM.lightboxImage = document.getElementById('lightboxImage');
+            DOM.lightboxTitle = document.getElementById('lightboxTitle');
+            DOM.lightboxLocation = document.getElementById('lightboxLocation');
+            DOM.lightboxCounter = document.getElementById('lightboxCounter');
+            DOM.lightboxThumbnails = document.getElementById('lightboxThumbnails');
+            DOM.bookingModal = document.getElementById('bookingModal');
+            DOM.bookingForm = document.getElementById('bookingForm');
+            DOM.bookingSubmitBtn = document.getElementById('bookingSubmitBtn');
+            DOM.newsletterForm = document.getElementById('newsletterForm');
+            DOM.currentYear = document.getElementById('currentYear');
+        };
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', async () => {
+            cacheDOM();
+            if (DOM.currentYear) DOM.currentYear.textContent = new Date().getFullYear();
+            await loadGalleryData();
+            hidePreloader();
+            setupEventListeners();
+            animateStats();
+            checkCookieConsent();
+            setMinDateInputs();
+        });
+
+        // ===== GALLERY FUNCTIONS =====
+        const loadGalleryData = async () => {
+            await new Promise(resolve => setTimeout(resolve, 500));
+            renderGallery();
+            updateResultsInfo();
+            updateFilterCounts();
+        };
+
+        const renderGallery = () => {
+            const filtered = filterAndSortGallery();
+            const start = (AppState.currentPage - 1) * AppState.itemsPerPage;
+            const items = filtered.slice(start, start + AppState.itemsPerPage);
+            
+            AppState.hasMore = start + AppState.itemsPerPage < filtered.length;
+            DOM.loadMoreContainer.style.display = AppState.hasMore ? 'block' : 'none';
+            
+            if (filtered.length === 0) {
+                DOM.galleryGrid.style.display = 'none';
+                DOM.galleryEmpty.style.display = 'block';
+                return;
+            }
+            
+            DOM.galleryGrid.style.display = 'grid';
+            DOM.galleryEmpty.style.display = 'none';
+            DOM.galleryGrid.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                DOM.galleryGrid.appendChild(createGalleryItem(item, start + index));
+            });
+        };
+
+        const createGalleryItem = (item, globalIndex) => {
+            const article = document.createElement('article');
+            article.className = 'gallery-item fade-in';
+            article.dataset.id = item.id;
+            article.dataset.category = item.category;
+            article.dataset.index = globalIndex;
+            article.setAttribute('role', 'listitem');
+            article.setAttribute('tabindex', '0');
+            
+            const isFav = AppState.favorites.includes(item.id);
+            
+            article.innerHTML = `
+                <div class="gallery-image">
+                    <img src="${item.image}" alt="${item.title} - ${item.location}" loading="lazy" class="lazy-load">
+                    ${item.featured ? '<span class="gallery-badges"><span class="badge badge-popular">Featured</span></span>' : ''}
+                </div>
+                <div class="gallery-content">
+                    <h3 class="gallery-title">${Utils.sanitizeInput(item.title)}</h3>
+                    <div class="gallery-meta">
+                        <span class="gallery-location"><i class="fas fa-map-marker-alt"></i> ${Utils.sanitizeInput(item.location)}</span>
+                        <span class="gallery-rating"><i class="fas fa-star"></i> ${item.rating}</span>
+                    </div>
+                </div>
+                <div class="gallery-actions">
+                    <button class="action-btn favorite ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, ${item.id})" aria-label="${isFav ? 'Remove' : 'Add'} to favorites">
+                        <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                    <button class="action-btn" onclick="openLightbox(${globalIndex})" aria-label="View full image">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            `;
+            
+            article.addEventListener('click', (e) => {
+                if (!e.target.closest('.action-btn')) openLightbox(globalIndex);
+            });
+            article.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (!e.target.closest('.action-btn')) openLightbox(globalIndex);
+                }
+            });
+            
+            return article;
+        };
+
+        const filterAndSortGallery = () => {
+            let results = [...GalleryData];
+            if (AppState.currentFilter !== 'all') {
+                results = results.filter(item => item.category === AppState.currentFilter);
+            }
+            if (AppState.searchQuery) {
+                const q = AppState.searchQuery.toLowerCase();
+                results = results.filter(item => 
+                    item.title.toLowerCase().includes(q) ||
+                    item.location.toLowerCase().includes(q) ||
+                    item.description?.toLowerCase().includes(q)
+                );
+            }
+            switch(AppState.currentSort) {
+                case 'newest': results.sort((a,b) => new Date(b.date) - new Date(a.date)); break;
+                case 'popular': results.sort((a,b) => b.likes - a.likes); break;
+                case 'az': results.sort((a,b) => a.title.localeCompare(b.title)); break;
+            }
+            return results;
+        };
+
+        // ===== LIGHTBOX =====
+        const openLightbox = (index) => {
+            const filtered = filterAndSortGallery();
+            if (!filtered[index]) return;
+            AppState.lightboxIndex = index;
+            AppState.isLightboxOpen = true;
+            updateLightboxContent(filtered[index]);
+            renderLightboxThumbnails(filtered);
+            DOM.lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => DOM.lightbox.querySelector('.lightbox-close').focus(), 100);
+        };
+
+        const closeLightbox = () => {
+            DOM.lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            AppState.isLightboxOpen = false;
+        };
+
+        const updateLightboxContent = (item) => {
+            DOM.lightboxImage.src = item.imageLarge || item.image;
+            DOM.lightboxImage.alt = `${item.title} - ${item.location}`;
+            DOM.lightboxTitle.textContent = item.title;
+            DOM.lightboxLocation.querySelector('span').textContent = item.location;
+            const isFav = AppState.favorites.includes(item.id);
+            document.getElementById('lightboxFavoriteBtn').innerHTML = `<i class="${isFav?'fas':'far'} fa-heart"></i> ${isFav?'Favorited':'Favorite'}`;
+        };
+
+        const renderLightboxThumbnails = (items) => {
+            DOM.lightboxThumbnails.innerHTML = items.map((item, idx) => 
+                `<img src="${item.image}" alt="${item.title}" class="lightbox-thumb ${idx===AppState.lightboxIndex?'active':''}" onclick="navigateToLightbox(${idx})">`
+            ).join('');0
+        };
+
+        const navigateLightbox = (dir) => {
+            const filtered = filterAndSortGallery();
+            let idx = AppState.lightboxIndex + dir;
+            if (idx < 0) idx = filtered.length - 1;
+            if (idx >= filtered.length) idx = 0;
+            AppState.lightboxIndex = idx;
+            updateLightboxContent(filtered[idx]);
+            DOM.lightboxCounter.textContent = `${idx + 1} / ${filtered.length}`;
+            DOM.lightboxThumbnails.querySelectorAll('.lightbox-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+        };
+
+        const navigateToLightbox = (idx) => {
+            AppState.lightboxIndex = idx;
+            const filtered = filterAndSortGallery();
+            updateLightboxContent(filtered[idx]);
+            DOM.lightboxCounter.textContent = `${idx + 1} / ${filtered.length}`;
+            DOM.lightboxThumbnails.querySelectorAll('.lightbox-thumb').forEach((t, i) => t.classList.toggle('active', i === idx));
+        };
+
+        // ===== FAVORITES =====
+        const toggleFavorite = (e, id, fromLightbox = false) => {
+            if (e) e.stopPropagation();
+            const idx = AppState.favorites.indexOf(id);
+            if (idx === -1) {
+                AppState.favorites.push(id);
+                showToast('Added to favorites! ❤️', 'success');
+            } else {
+                AppState.favorites.splice(idx, 1);
+                showToast('Removed from favorites', 'info');
+            }
+            localStorage.setItem('beachFavorites', JSON.stringify(AppState.favorites));
+            if (!fromLightbox && e?.target) {
+                const btn = e.target.closest('.action-btn.favorite');
+                if (btn) {
+                    const icon = btn.querySelector('i');
+                    const isFav = AppState.favorites.includes(id);
+                    icon.className = isFav ? 'fas fa-heart' : 'far fa-heart';
+                    btn.classList.toggle('active', isFav);
+                }
+            }
+        };
+
+        const toggleFavoriteCurrent = () => {
+            const filtered = filterAndSortGallery();
+            const item = filtered[AppState.lightboxIndex];
+            if (item) toggleFavorite(null, item.id, true);
+        };
+
+        // ===== SEARCH & FILTER =====
+        const handleSearch = Utils.debounce((query) => {
+            AppState.searchQuery = query.trim();
+            AppState.currentPage = 1;
+            renderGallery();
+            updateResultsInfo();
+            DOM.searchClear.classList.toggle('visible', query.length > 0);
+        }, 300);
+
+        const handleFilterChange = (filter) => {
+            AppState.currentFilter = filter;
+            AppState.currentPage = 1;
+            DOM.filterChips.forEach(chip => {
+                const active = chip.dataset.filter === filter;
+                chip.classList.toggle('active', active);
+                chip.setAttribute('aria-selected', active);
+            });
+            renderGallery();
+            updateResultsInfo();
+        };
+
+        const handleSortChange = (sort) => {
+            AppState.currentSort = sort;
+            AppState.currentPage = 1;
+            renderGallery();
+            updateResultsInfo();
+        };
+
+        const handleViewChange = (view) => {
+            AppState.currentView = view;
+            DOM.viewBtns.forEach(btn => {
+                const active = btn.dataset.view === view;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-checked', active);
+            });
+            DOM.galleryGrid.className = 'gallery-grid';
+            if (view !== 'grid') DOM.galleryGrid.classList.add(view);
+        };
+
+        const updateResultsInfo = () => {
+            const filtered = filterAndSortGallery();
+            const start = (AppState.currentPage-1)*AppState.itemsPerPage + 1;
+            const end = Math.min(AppState.currentPage*AppState.itemsPerPage, filtered.length);
+            DOM.resultsInfo.textContent = filtered.length === 0 ? 'No results' : `Showing ${start}-${end} of ${filtered.length}`;
+        };
+
+        const updateFilterCounts = () => {
+            const counts = { all: GalleryData.length };
+            ['tropical','sunset','adventure','luxury'].forEach(c => {
+                counts[c] = GalleryData.filter(i => i.category === c).length;
+            });
+            document.getElementById('countAll').textContent = counts.all;
+            document.getElementById('countTropical').textContent = counts.tropical;
+            document.getElementById('countSunset').textContent = counts.sunset;
+            document.getElementById('countAdventure').textContent = counts.adventure;
+            document.getElementById('countLuxury').textContent = counts.luxury;
+        };
+
+        const resetFilters = () => {
+            AppState.currentFilter = 'all';
+            AppState.searchQuery = '';
+            AppState.currentSort = 'featured';
+            AppState.currentPage = 1;
+            DOM.searchInput.value = '';
+            DOM.searchClear.classList.remove('visible');
+            DOM.sortSelect.value = 'featured';
+            DOM.filterChips.forEach(chip => {
+                const active = chip.dataset.filter === 'all';
+                chip.classList.toggle('active', active);
+                chip.setAttribute('aria-selected', active);
+            });
+            renderGallery();
+            updateResultsInfo();
+            showToast('Filters reset', 'info');
+        };
+
+        // ===== BOOKING =====
+        const submitBooking = async () => {
+            const form = DOM.bookingForm;
+            const btn = DOM.bookingSubmitBtn;
+            let valid = true;
+            form.querySelectorAll('[required]').forEach(f => {
+                const group = f.closest('.form-group');
+                if (!f.value) { group.classList.add('error'); valid = false; }
+                else group.classList.remove('error');
+            });
+            if (!valid) { showToast('Please fill all required fields', 'error'); return; }
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            await new Promise(r => setTimeout(r, 1000));
+            closeModal('bookingModal');
+            form.reset();
+            showToast('🎉 Booking request sent! We\'ll contact you soon.', 'success');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Request Booking';
+        };
+
+        const setMinDateInputs = () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(i => { if (!i.min) i.min = today; });
+            const checkin = document.getElementById('bookingCheckin');
+            const checkout = document.getElementById('bookingCheckout');
+            if (checkin && checkout) {
+                checkin.addEventListener('change', () => {
+                    if (checkin.value) {
+                        const min = new Date(checkin.value);
+                        min.setDate(min.getDate() + 1);
+                        checkout.min = min.toISOString().split('T')[0];
+                        if (checkout.value && checkout.value < checkout.min) checkout.value = checkout.min;
+                    }
+                });
+            }
+        };
+
+        // ===== NEWSLETTER =====
+        const subscribeNewsletter = (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletterEmail').value;
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter valid email', 'error');
+                return;
+            }
+            showToast('🎉 Welcome! Check your inbox.', 'success');
+            e.target.reset();
+        };
+
+        // ===== UI UTILITIES =====
+        const showToast = (msg, type = 'info') => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.setAttribute('role', 'alert');
+            const icons = { success:'check-circle', error:'exclamation-circle', warning:'exclamation-triangle', info:'info-circle' };
+            toast.innerHTML = `
+                <i class="fas fa-${icons[type]} toast-icon"></i>
+                <div class="toast-content">
+                    <p class="toast-title">${type==='success'?'Success!':type==='error'?'Error':type==='warning'?'Notice':'Info'}</p>
+                    <p class="toast-message">${Utils.sanitizeInput(msg)}</p>
+                </div>
+                <button class="toast-close" aria-label="Close"><i class="fas fa-times"></i></button>
+            `;
+            toast.querySelector('.toast-close').onclick = () => toast.remove();
+            DOM.toastContainer.appendChild(toast);
+            setTimeout(() => { if (toast.parentNode) { toast.style.animation='slideOutRight 0.3s ease forwards'; setTimeout(()=>toast.remove(),300); }}, 3000);
+        };
+
+        const openModal = (id) => {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => {
+                    const focusable = modal.querySelector('button,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+                    if (focusable) focusable.focus();
+                }, 100);
+            }
+        };
+
+        const closeModal = (id) => {
+            const modal = document.getElementById(id);
+            if (modal) { modal.classList.remove('active'); document.body.style.overflow = ''; }
+        };
+
+        const showLoadingState = () => { DOM.galleryLoading.style.display='block'; DOM.galleryGrid.style.opacity='0.5'; DOM.galleryGrid.style.pointerEvents='none'; };
+        const hideLoadingState = () => { DOM.galleryLoading.style.display='none'; DOM.galleryGrid.style.opacity='1'; DOM.galleryGrid.style.pointerEvents='auto'; };
+        const hidePreloader = () => setTimeout(() => DOM.preloader?.classList.add('hidden'), 500);
+
+        const animateStats = () => {
+            const animate = (el, start, end, dur) => {
+                let t0 = null;
+                const step = (t) => {
+                    if (!t0) t0 = t;
+                    const p = Math.min((t-t0)/dur, 1);
+                    el.textContent = Utils.formatNumber(Math.floor(p*(end-start)+start));
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            };
+            animate(document.getElementById('destinationCount'), 0, 50, 2000);
+            animate(document.getElementById('photoCount'), 0, 500, 2500);
+            animate(document.getElementById('countryCount'), 0, 30, 1800);
+        };
+
+        // ===== SCROLL =====
+        const handleScroll = Utils.throttle(() => {
+            const st = document.documentElement.scrollTop;
+            const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            DOM.progressBar.style.width = `${(st/sh)*100}%`;
+            DOM.backToTop.classList.toggle('visible', st > 400);
+        }, 100);
+
+        const scrollToSection = (id) => {
+            const sec = document.getElementById(id);
+            if (sec) {
+                const offset = sec.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: offset, behavior: 'smooth' });
+            }
+        };
+
+        const scrollToGallery = () => scrollToSection('gallerySection');
+        const scrollToBooking = () => openModal('bookingModal');
+
+        // ===== COOKIES =====
+        const checkCookieConsent = () => {
+            if (!localStorage.getItem('cookieConsent')) {
+                setTimeout(() => DOM.cookieBanner?.classList.add('show'), 2000);
+            }
+        };
+
+        const acceptCookies = () => {
+            localStorage.setItem('cookieConsent', 'accepted');
+            DOM.cookieBanner.classList.remove('show');
+            showToast('Preferences saved', 'success');
+        };
+
+        // ===== SHARE =====
+        const shareImage = async () => {
+            const filtered = filterAndSortGallery();
+            const item = filtered[AppState.lightboxIndex];
+            if (!item) return;
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title: item.title, text: `Check out: ${item.title}`, url: window.location.href });
+                } else {
+                    await navigator.clipboard.writeText(window.location.href);
+                    showToast('Link copied!', 'success');
+                }
+            } catch(e) { if (e.name!=='AbortError') { await navigator.clipboard.writeText(window.location.href); showToast('Link copied!', 'warning'); }}
+        };
+
+        // ===== EVENT LISTENERS =====
+        const setupEventListeners = () => {
+            window.addEventListener('scroll', handleScroll);
+            DOM.searchInput?.addEventListener('input', (e) => handleSearch(e.target.value));
+            DOM.searchClear?.addEventListener('click', () => { DOM.searchInput.value=''; DOM.searchClear.classList.remove('visible'); handleSearch(''); DOM.searchInput.focus(); });
+            DOM.sortSelect?.addEventListener('change', (e) => handleSortChange(e.target.value));
+            DOM.filterChips.forEach(chip => chip.addEventListener('click', () => handleFilterChange(chip.dataset.filter)));
+            DOM.viewBtns.forEach(btn => btn.addEventListener('click', () => handleViewChange(btn.dataset.view)));
+            DOM.loadMoreBtn?.addEventListener('click', () => { AppState.currentPage++; renderGallery(); showToast('Loaded more', 'info'); });
+            
+            document.addEventListener('keydown', (e) => {
+                if (!AppState.isLightboxOpen) return;
+                if (e.key==='Escape') closeLightbox();
+                if (e.key==='ArrowLeft') navigateLightbox(-1);
+                if (e.key==='ArrowRight') navigateLightbox(1);
+                if (e.key==='f'||e.key==='F') toggleFavoriteCurrent();
+            });
+            
+            DOM.lightbox?.addEventListener('click', (e) => { if (e.target===DOM.lightbox) closeLightbox(); });
+            document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', (e) => { if (e.target===m) closeModal(m.id); }));
+            document.addEventListener('keydown', (e) => { if (e.key==='Escape') { document.querySelectorAll('.modal-overlay.active').forEach(m=>closeModal(m.id)); if (AppState.isLightboxOpen) closeLightbox(); }});
+            
+            document.getElementById('cookieAccept')?.addEventListener('click', acceptCookies);
+            document.getElementById('cookiePreferences')?.addEventListener('click', () => showToast('Preferences coming soon!', 'info'));
+            DOM.backToTop?.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+            DOM.searchInput?.addEventListener('keydown', (e) => { if (e.key==='Enter') e.preventDefault(); });
+            
+            window.addEventListener('resize', Utils.debounce(() => {
+                if (AppState.currentView!=='grid') {
+                    DOM.galleryGrid.className = 'gallery-grid';
+                    if (AppState.currentView!=='grid') DOM.galleryGrid.classList.add(AppState.currentView);
+                }
+            }, 250));
+        };
+
+        // ===== GLOBAL FUNCTIONS =====
+        window.toggleFavorite = toggleFavorite;
+        window.openLightbox = openLightbox;
+        window.closeLightbox = closeLightbox;
+        window.navigateLightbox = navigateLightbox;
+        window.toggleFavoriteCurrent = toggleFavoriteCurrent;
+        window.shareImage = shareImage;
+        window.navigateToLightbox = navigateToLightbox;
+        window.submitBooking = submitBooking;
+        window.subscribeNewsletter = subscribeNewsletter;
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.scrollToGallery = scrollToGallery;
+        window.scrollToBooking = scrollToBooking;
+        window.resetFilters = resetFilters;
+        window.acceptCookies = acceptCookies;
+
+        console.log('🏖️ BeautyOfBeaches Gallery loaded - CSS Fixed!');
+    </script>
+</body>
+</html>
